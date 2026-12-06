@@ -2,6 +2,8 @@
 
 [![Bangla](https://img.shields.io/badge/UI-Bangla%20%2B%20English-orange)](#)
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/tunnabri-ops-mcp-servers-bangla-2szwj9?v=61a37554c5e1c7a871baab4acaf9b30c)](https://m8ven.ai/mcp/tunnabri-ops-mcp-servers-bangla-2szwj9?s=readme)
+
 **Give Claude Desktop Bangla tools — Bangla date and news feeds — plus file, web, memory and database servers, ready to plug in.**
 
 > বাংলা সংস্করণ নিচে আছে। / Bangla version below.
