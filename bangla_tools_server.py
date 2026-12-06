@@ -13,6 +13,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from mcp.server.fastmcp import FastMCP
+from mcp.types import ToolAnnotations
 
 mcp = FastMCP("bangla-tools")
 
@@ -35,7 +36,14 @@ NEWS_FEEDS = [
 ]
 
 
-@mcp.tool()
+@mcp.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
+)
 def bangla_date() -> str:
     """Today's date in Bangla (Asia/Dhaka)."""
     now = datetime.now(ZoneInfo("Asia/Dhaka"))
@@ -47,7 +55,14 @@ def bangla_date() -> str:
     )
 
 
-@mcp.tool()
+@mcp.tool(
+    annotations=ToolAnnotations(
+        readOnlyHint=True,
+        destructiveHint=False,
+        idempotentHint=True,
+        openWorldHint=False,
+    )
+)
 def bangla_news_feeds() -> str:
     """List of verified Bangla news RSS feeds (all HTTP 200 on 2026-11-24)."""
     lines = ["বাংলা খবরের RSS ফিড:"]

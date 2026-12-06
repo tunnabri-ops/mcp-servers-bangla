@@ -16,13 +16,22 @@ from pathlib import Path
 mcp_pkg = types.ModuleType("mcp")
 mcp_server_pkg = types.ModuleType("mcp.server")
 mcp_fastmcp_pkg = types.ModuleType("mcp.server.fastmcp")
+mcp_types_pkg = types.ModuleType("mcp.types")
+
+
+class _ToolAnnotations:
+    def __init__(self, **kwargs):
+        self.__dict__.update(kwargs)
+
+
+mcp_types_pkg.ToolAnnotations = _ToolAnnotations
 
 
 class _DummyFastMCP:
     def __init__(self, name):
         self.name = name
 
-    def tool(self):
+    def tool(self, *args, **kwargs):
         def decorator(fn):
             return fn
         return decorator
@@ -37,6 +46,7 @@ mcp_pkg.server = mcp_server_pkg
 sys.modules["mcp"] = mcp_pkg
 sys.modules["mcp.server"] = mcp_server_pkg
 sys.modules["mcp.server.fastmcp"] = mcp_fastmcp_pkg
+sys.modules["mcp.types"] = mcp_types_pkg
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bangla_tools_server as server  # noqa: E402
